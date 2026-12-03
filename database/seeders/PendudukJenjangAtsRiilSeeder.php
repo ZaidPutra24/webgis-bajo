@@ -97,6 +97,28 @@ class PendudukJenjangAtsRiilSeeder extends Seeder
         'Desa Langkowala'    => [0, 1, 1, 3],
     ];
 
+    /**
+     * Override nilai final untuk desa yang agregat usia-sekolahnya belum/NULL di
+     * wilayah_desa sehingga perhitungan proporsional tidak representatif. Nilai
+     * ini adalah snapshot data lokal yang sudah divalidasi dan harus dipertahankan
+     * agar migrate:fresh --seed menghasilkan kondisi yang sama.
+     * [nama_wilayah => [jenjang_id => [penduduk_l, penduduk_p, putus_l, putus_p]]]
+     */
+    private const OVERRIDE_RIIL = [
+        'Desa Langara Tanjung Batu' => [
+            10 => [7, 7, 0, 0],
+            3  => [18, 19, 1, 1],
+            5  => [13, 14, 1, 1],
+            7  => [11, 12, 0, 0],
+        ],
+        'Desa Langkowala' => [
+            10 => [17, 16, 0, 0],
+            3  => [46, 45, 1, 0],
+            5  => [33, 33, 1, 0],
+            7  => [29, 29, 2, 1],
+        ],
+    ];
+
     private const URUTAN_JENJANG = [10, 3, 5, 7]; // selaras urutan array ATS_RIIL
 
     public function run(): void
@@ -133,11 +155,16 @@ class PendudukJenjangAtsRiilSeeder extends Seeder
                     continue;
                 }
 
-                $pendudukL = $adaAgregat ? (int) round($aggL * self::PROPORSI_POPULASI[$jenjangId]) : 0;
-                $pendudukP = $adaAgregat ? (int) round($aggP * self::PROPORSI_POPULASI[$jenjangId]) : 0;
+                $override = self::OVERRIDE_RIIL[$namaWilayah][$jenjangId] ?? null;
+                if ($override) {
+                    [$pendudukL, $pendudukP, $putusL, $putusP] = $override;
+                } else {
+                    $pendudukL = $adaAgregat ? (int) round($aggL * self::PROPORSI_POPULASI[$jenjangId]) : 0;
+                    $pendudukP = $adaAgregat ? (int) round($aggP * self::PROPORSI_POPULASI[$jenjangId]) : 0;
 
-                $putusL = (int) round($atsTotal * $rasioL);
-                $putusP = $atsTotal - $putusL;
+                    $putusL = (int) round($atsTotal * $rasioL);
+                    $putusP = $atsTotal - $putusL;
+                }
 
                 PendudukJenjang::updateOrCreate(
                     ['wilayah_id' => $desa->id, 'jenjang_id' => $jenjangId],

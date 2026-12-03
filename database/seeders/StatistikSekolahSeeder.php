@@ -17,6 +17,7 @@ class StatistikSekolahSeeder extends Seeder
         $data = [
             ['sekolah_id' => 1, 'siswa_l' => 23, 'siswa_p' => 20, 'jumlah_siswa' => 43, 'daya_tampung' => 168, 'jumlah_guru' => 5, 'jumlah_rombel' => 6, 'ruang_kelas' => 3, 'laboratorium' => 0, 'perpustakaan' => 0],
             ['sekolah_id' => 2, 'siswa_l' => 87, 'siswa_p' => 93, 'jumlah_siswa' => 180, 'daya_tampung' => 252, 'jumlah_guru' => 12, 'jumlah_rombel' => 9, 'ruang_kelas' => 8, 'laboratorium' => 0, 'perpustakaan' => 1],
+            ['sekolah_id' => 3, 'siswa_l' => 35, 'siswa_p' => 34, 'jumlah_siswa' => 69, 'daya_tampung' => 0, 'jumlah_guru' => 8, 'jumlah_rombel' => 6, 'ruang_kelas' => 6, 'laboratorium' => 0, 'perpustakaan' => 0],
             ['sekolah_id' => 4, 'siswa_l' => 76, 'siswa_p' => 75, 'jumlah_siswa' => 151, 'daya_tampung' => 196, 'jumlah_guru' => 10, 'jumlah_rombel' => 7, 'ruang_kelas' => 6, 'laboratorium' => 0, 'perpustakaan' => 1],
             ['sekolah_id' => 5, 'siswa_l' => 41, 'siswa_p' => 34, 'jumlah_siswa' => 75, 'daya_tampung' => 168, 'jumlah_guru' => 9, 'jumlah_rombel' => 6, 'ruang_kelas' => 6, 'laboratorium' => 0, 'perpustakaan' => 1],
             ['sekolah_id' => 6, 'siswa_l' => 0, 'siswa_p' => 0, 'jumlah_siswa' => 0, 'daya_tampung' => 0, 'jumlah_guru' => 0, 'jumlah_rombel' => 0, 'ruang_kelas' => 0, 'laboratorium' => 0, 'perpustakaan' => 0],
