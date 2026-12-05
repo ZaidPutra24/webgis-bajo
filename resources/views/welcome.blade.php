@@ -2237,5 +2237,7 @@ function hitungJarakKeKlik(sekolahLat, sekolahLng, namaSekolah) {
     });
 }
 </script>
+{{-- Navigasi embed PUSKAPA: menerima perintah back/next/reload dari landing page puskapa.org saat halaman ini di-iframe --}}
+<script src="{{ asset('js/puskapa-embed-navigation.js') }}"></script>
 </body>
 </html>
